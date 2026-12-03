@@ -1,77 +1,457 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="system">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#5b3b8c">
-<title>ISB Arts LAB</title>
-<style>
-:root{--purple:#f7dca3;--purple2:#5dccea;--pink:#62bad2;--cream:#ffffff;--ink:#262238;--muted:#777287;--white:#fff;--line:#eee8f3;--green:#2e7d61;--red:#a33b50}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:linear-gradient(135deg,#f86cda,#fbf78c);color:#fff;padding:20px 16px 24px;border-radius:0 0 25px 25px}
-.top{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;flex-shrink:0;border-radius:14px;background:#fff;color:var(--purple);display:grid;place-items:center;font-size:23px;font-weight:800}.brand h1{font-size:18px;margin:0}.brand p{margin:4px 0 0;font-size:12px;opacity:.85}.badge{font-size:11px;border:1px solid #ffffff65;border-radius:99px;padding:7px 10px}
-.hero{max-width:900px;margin:24px auto 0}.hero small{opacity:.8;letter-spacing:1px;font-weight:700}.hero h2{font-size:clamp(27px,6vw,40px);line-height:1.12;margin:10px 0}.hero p{max-width:540px;line-height:1.55;opacity:.9;margin:0}
-main{max-width:900px;margin:0 auto;padding:18px 14px 42px}.welcome{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:4px 0 18px}.welcome h2{font-size:20px;margin:0}.welcome p{font-size:13px;color:var(--muted);margin:5px 0 0}.pill{background:#eee6f7;color:var(--purple);font-size:11px;font-weight:800;padding:8px 10px;border-radius:99px}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 13px;scrollbar-width:thin}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:11px 13px;border-radius:12px;font-weight:700;white-space:nowrap;cursor:pointer;font-size:13px}.tab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
-.panel{display:none}.panel.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:14px 0}.section-title h3{font-size:20px;margin:0}.section-title p{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.5}
-.month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.month{background:#ffffff;border:1px solid var(--line);border-radius:17px;padding:14px;min-height:155px;position:relative;overflow:hidden}.month:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:var(--pink);right:-24px;top:-24px;opacity:.55}.month .icon{font-size:24px;position:relative;z-index:1}.month .month-name{font-size:11px;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:10px 0 5px}.month h4{margin:0 0 8px;font-size:16px;overflow-wrap:anywhere}.placeholder{font-size:12px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}.tag{display:inline-block;background:#f5f0fa;color:var(--purple);font-size:10px;border-radius:7px;padding:5px 7px;margin-top:7px}
-.card{background:#ffffff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:12px}.card h3{margin:0 0 6px;font-size:17px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #e5deeb;border-radius:11px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--purple2);box-shadow:0 0 0 3px #8062b21b}textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;background:var(--purple);color:#fff;padding:12px 14px;font-weight:800;cursor:pointer;margin-top:12px;font-size:14px;min-height:44px}.btn.secondary{background:#eee6f7;color:var(--purple)}.btn.danger{background:#f8e8eb;color:var(--red)}.btn.full{width:100%}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:11px}.feedback-list{display:grid;gap:9px;margin-top:13px}.feedback-item{background:#fbf9fd;border:1px solid var(--line);border-radius:12px;padding:12px;overflow-wrap:anywhere}.feedback-item strong{font-size:14px}.feedback-item p{font-size:14px;line-height:1.5;margin:8px 0}.feedback-item small{color:var(--muted)}.empty{padding:18px;text-align:center;color:var(--muted);background:#fbf9fd;border-radius:12px;font-size:13px}.passport{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.passport div{background:#fbf9fd;border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center}.passport b{display:block;font-size:20px;color:var(--purple)}.passport span{font-size:10px;color:var(--muted)}.checkline{font-weight:500;display:flex;align-items:center;gap:9px;padding:5px 0}.checkline input{width:auto;min-width:auto}.adminbox{background:#f8f4fc;border:1px solid #e5d9f3;border-radius:14px;padding:13px;margin-top:12px}.adminbox h4{margin:0 0 8px}.hidden{display:none!important}.status{font-size:13px;line-height:1.5;margin-top:10px;color:var(--green)}.small{font-size:11px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-@media(min-width:650px){.month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-bottom:8px}}
-@media(max-width:420px){.month-grid{gap:8px}.month{padding:11px;min-height:155px}.month h4{font-size:15px}.badge{display:none}.row{grid-template-columns:1fr}.welcome h2{font-size:18px}.pill{font-size:10px}.tab{padding:10px 11px}}
-</style>
+<meta name="description" content="ISB Arts LAB — le club d'arts : programme des ateliers, avis, idées et passeport créatif.">
+<title>ISB Arts LAB · Club d'arts</title>
+
+<meta name="theme-color" id="themeColorMeta" content="#FFFBFF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+
+<script>
+  /* Applique le thème avant le premier rendu (évite le flash). */
+  (function () {
+    var theme = 'system';
+    try {
+      var raw = localStorage.getItem('isbArtsLabTheme');
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed === 'light' || parsed === 'dark' || parsed === 'system') theme = parsed;
+      }
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
 </head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">A</div><div><h1>ISB Arts LAB</h1><p>La créativité se découvre en partageant.</p></div></div><div class="badge">ESPACE MEMBRES</div></div><div class="hero"><small>ART • CRÉATIVITÉ • DÉCOUVERTE</small><h2>Explorez votre créativité,<br>un atelier à la fois.</h2><p>Retrouvez le programme du club, préparez vos prochaines séances et partagez vos idées pour faire grandir ISB Arts LAB.</p></div></header>
-<main>
-<div class="welcome"><div><h2>Bienvenue au club 👋</h2><p>Votre espace pour découvrir, participer et proposer.</p></div><div class="pill">Année 2026–2027</div></div>
-<nav class="tabs" aria-label="Navigation">
-<button class="tab active" data-tab="programme">🎨 Programme</button><button class="tab" data-tab="idees">💬 Avis & idées</button><button class="tab" data-tab="passeport">🎫 Passeport</button><button class="tab" data-tab="infos">ℹ️ Infos</button><button class="tab" data-tab="admin">🔐 Admin</button>
+
+<!-- ===================== Sprite d'icônes (Material-like, sans dépendance) ===================== -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="ic-palette" viewBox="0 0 24 24">
+    <path d="M12 3.2a8.8 8.8 0 1 0 0 17.6c1.2 0 1.9-.8 1.9-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.7-1.6h1.6a4.6 4.6 0 0 0 4.6-4.6c0-4.1-3.9-7.4-8.8-7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="7.6" cy="12.4" r="1.2" fill="currentColor"/>
+    <circle cx="9.6" cy="8.2" r="1.2" fill="currentColor"/>
+    <circle cx="14.2" cy="7.6" r="1.2" fill="currentColor"/>
+    <circle cx="17" cy="10.6" r="1.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-forum" viewBox="0 0 24 24">
+    <path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v8a1.5 1.5 0 0 1-1.5 1.5H9.8L5.2 20a.6.6 0 0 1-1-.5V6.9a1.4 1.4 0 0 1 .3-1.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="9" cy="11" r="1.1" fill="currentColor"/>
+    <circle cx="12" cy="11" r="1.1" fill="currentColor"/>
+    <circle cx="15" cy="11" r="1.1" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-badge" viewBox="0 0 24 24">
+    <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="8.6" cy="10.2" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M5.4 16.4c.6-1.6 1.7-2.4 3.2-2.4s2.6.8 3.2 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M14 9.6h3.6M14 12.6h3.6M14 15.6h2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="12" cy="8" r="1.1" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24">
+    <rect x="4.75" y="10.25" width="14.5" height="9.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M8.5 10.25V8a3.5 3.5 0 0 1 7 0v2.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="12" cy="15" r="1.3" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-theme" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-light" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-dark" viewBox="0 0 24 24">
+    <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-delete" viewBox="0 0 24 24">
+    <path d="M5 7h14M9.5 7V5.4A1.4 1.4 0 0 1 10.9 4h2.2a1.4 1.4 0 0 1 1.4 1.4V7M7 7l.8 11.1a2 2 0 0 0 2 1.9h4.4a2 2 0 0 0 2-1.9L17 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24">
+    <path d="M12 4v10m0 0 3.6-3.6M12 14l-3.6-3.6M5 17.5v1.2A1.3 1.3 0 0 0 6.3 20h11.4a1.3 1.3 0 0 0 1.3-1.3v-1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24">
+    <path d="M12 15V5m0 0 3.6 3.6M12 5 8.4 8.6M5 17.5v1.2A1.3 1.3 0 0 0 6.3 20h11.4a1.3 1.3 0 0 0 1.3-1.3v-1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24">
+    <path d="M2.8 12S6.4 6.2 12 6.2 21.2 12 21.2 12 17.6 17.8 12 17.8 2.8 12 2.8 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="ic-eye-off" viewBox="0 0 24 24">
+    <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M9.5 5.4A9.6 9.6 0 0 1 12 5.2c5.6 0 9.2 5.8 9.2 5.8a17 17 0 0 1-3 3.6M6.2 7.6A16.6 16.6 0 0 0 2.8 11s3.6 5.8 9.2 5.8c1.4 0 2.7-.35 3.8-.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-sparkle" viewBox="0 0 24 24">
+    <path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+
+<!-- ===================== En-tête ===================== -->
+<header class="app-bar">
+  <div class="app-bar__inner">
+    <div class="brand">
+      <span class="brand__logo" aria-hidden="true">A</span>
+      <span class="brand__text">
+        <span class="brand__name">ISB Arts LAB</span>
+        <span class="brand__tagline">La créativité se découvre en partageant.</span>
+      </span>
+    </div>
+    <div class="app-bar__actions">
+      <button class="icon-btn" id="themeToggle" type="button" title="Thème : système" aria-label="Changer de thème">
+        <svg class="icon" aria-hidden="true"><use href="#ic-theme"/></svg>
+      </button>
+      <span class="badge">2026–2027</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <p class="hero__eyebrow">Art • Créativité • Découverte</p>
+    <h1 class="hero__title">Explorez votre créativité,<br>un atelier à la fois.</h1>
+    <p class="hero__text">Retrouvez le programme du club, préparez vos prochaines séances et partagez vos idées pour faire grandir ISB Arts LAB.</p>
+  </div>
+</header>
+
+<!-- ===================== Navigation ===================== -->
+<nav class="tabs" aria-label="Navigation principale">
+  <div class="tabs__track" role="tablist" aria-orientation="horizontal">
+    <a class="tab is-active" role="tab" href="#/programme" data-view="programme" id="tab-programme" aria-controls="view-programme" aria-selected="true">
+      <svg class="icon" aria-hidden="true"><use href="#ic-palette"/></svg><span>Programme</span>
+    </a>
+    <a class="tab" role="tab" href="#/idees" data-view="idees" id="tab-idees" aria-controls="view-idees" aria-selected="false" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#ic-forum"/></svg><span>Avis &amp; idées</span>
+    </a>
+    <a class="tab" role="tab" href="#/passeport" data-view="passeport" id="tab-passeport" aria-controls="view-passeport" aria-selected="false" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#ic-badge"/></svg><span>Passeport</span>
+    </a>
+    <a class="tab" role="tab" href="#/infos" data-view="infos" id="tab-infos" aria-controls="view-infos" aria-selected="false" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg><span>Infos</span>
+    </a>
+    <a class="tab" role="tab" href="#/admin" data-view="admin" id="tab-admin" aria-controls="view-admin" aria-selected="false" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#ic-lock"/></svg><span>Admin</span>
+    </a>
+  </div>
 </nav>
-<section class="panel active" id="programme"><div class="section-title"><div><h3>Programme artistique</h3><p>Le programme du club, mois par mois.</p></div></div><div class="month-grid" id="months"></div><div class="card"><h3>📌 Comment ça marche ?</h3><p class="sub">Ouvrez la section Admin pour modifier les activités, les dates, les horaires, les lieux et les descriptions.</p></div></section>
-<section class="panel" id="idees"><div class="section-title"><div><h3>Votre voix compte</h3><p>Partagez votre avis ou proposez une activité.</p></div></div><div class="card"><h3>💬 Donner mon avis / proposer une idée</h3><p class="sub">Votre contribution aide le club à améliorer ses ateliers.</p><form id="feedbackForm"><div class="row"><div><label for="name">Prénom (facultatif)</label><input id="name" maxlength="50" placeholder="Votre prénom"></div><div><label for="kind">Type de contribution</label><select id="kind"><option>Avis sur le club</option><option>Nouvelle idée d’activité</option><option>Suggestion d’amélioration</option><option>Autre</option></select></div></div><label for="topic">Sujet</label><input id="topic" maxlength="100" placeholder="Ex. Atelier photographie" required><label for="message">Votre avis ou votre idée</label><textarea id="message" maxlength="1200" placeholder="Écrivez votre proposition..." required></textarea><button class="btn full" type="submit">Envoyer ma contribution</button></form><p class="notice">Version locale : les messages restent dans le navigateur de cet appareil. Ils ne sont pas envoyés aux responsables du club.</p></div><div class="section-title"><div><h3>Contributions enregistrées</h3></div><button class="btn secondary" id="clearFeedback" type="button" style="margin:0">Effacer</button></div><div class="feedback-list" id="feedbackList"></div></section>
-<section class="panel" id="passeport"><div class="section-title"><div><h3>🎫 ISB Talent Passport</h3><p>Suivez les disciplines artistiques que vous découvrez.</p></div></div><div class="card"><h3>Mon parcours artistique</h3><div class="passport"><div><b id="exploredCount">0</b><span>Disciplines explorées</span></div><div><b id="workshopCount">0</b><span>Ateliers suivis*</span></div><div><b id="profileName">—</b><span>Profil créatif*</span></div></div><p class="small">*Les ateliers suivis et le profil créatif ne sont pas encore calculés automatiquement.</p><label>Disciplines découvertes</label><div id="disciplineList"></div><button class="btn full" id="savePassport" type="button">Enregistrer mon passeport</button><p class="notice" id="passportStatus">Pas encore enregistré.</p></div></section>
-<section class="panel" id="infos"><div class="section-title"><div><h3>Informations pratiques</h3><p>Informations officielles du club.</p></div></div><div class="card"><h3>📍 Lieu des ateliers</h3><p class="sub" id="infoLocation">À compléter par l’équipe du club.</p></div><div class="card"><h3>🕒 Horaires</h3><p class="sub" id="infoHours">À compléter par l’équipe du club.</p></div><div class="card"><h3>📣 Contact du club</h3><p class="sub" id="infoContact">À compléter par l’équipe du club.</p></div><div class="card"><h3>🔔 Annonces</h3><p class="sub" id="infoAnnouncement">Aucune annonce pour le moment.</p></div></section>
-<section class="panel" id="admin"><div class="section-title"><div><h3>🔐 Espace Admin</h3><p>Modifier le programme et les informations du club depuis ce navigateur.</p></div></div>
-<div class="card" id="adminLogin"><h3>Connexion administrateur</h3><p . Changez-le après la première connexion.</p><label for="adminPin">Code Admin</label><input id="adminPin" inputmode="numeric" type="password" maxlength="20" placeholder="Entrez le code"><button class="btn full" id="loginBtn">Entrer</button><p class="notice">Important : ce code protège seulement l’interface dans ce fichier. Il ne s’agit pas d’une sécurité serveur professionnelle.</p></div>
-<div class="card hidden" id="adminPanel"><h3>Gestion du programme</h3><p class="sub">Choisissez un mois, modifiez ses détails puis enregistrez.</p><label for="editMonth">Mois à modifier</label><select id="editMonth"></select><label for="editActivity">Activité</label><input id="editActivity" maxlength="80" placeholder="Ex. Atelier photographie"><div class="row"><div><label for="editDate">Date</label><input id="editDate" placeholder="Ex. 14 mars 2027"></div><div><label for="editTime">Horaire</label><input id="editTime" placeholder="Ex. 14h00–16h00"></div></div><label for="editLocation">Lieu</label><input id="editLocation" maxlength="120" placeholder="Salle / bâtiment / campus"><label for="editDescription">Description / matériel à prévoir</label><textarea id="editDescription" maxlength="500" placeholder="Détails de l’atelier..."></textarea><button class="btn full" id="saveMonth">Enregistrer ce mois</button><p id="monthStatus" class="status"></p>
-<div class="adminbox"><h4>Informations du club</h4><label for="adminLocation">Lieu général</label><input id="adminLocation" placeholder="Salle / bâtiment / campus"><label for="adminHours">Horaires habituels</label><input id="adminHours" placeholder="Jours et horaires"><label for="adminContact">Contact</label><input id="adminContact" placeholder="E-mail ou compte officiel"><label for="adminAnnouncement">Annonce</label><textarea id="adminAnnouncement" placeholder="Annonce à afficher aux membres"></textarea><button class="btn full" id="saveInfo">Enregistrer les informations</button><p id="infoStatus" class="status"></p></div>
-<div class="adminbox"><h4>Sécurité et sauvegarde</h4><label for="newPin">Nouveau code Admin</label><input id="newPin" type="password" inputmode="numeric" maxlength="20" placeholder="Choisissez un nouveau code"><button class="btn secondary full" id="changePin">Changer le code</button><p id="pinStatus" class="status"></p><button class="btn secondary full" id="exportData">Télécharger une sauvegarde</button><label for="importFile">Restaurer une sauvegarde JSON</label><input id="importFile" type="file" accept="application/json,.json"><button class="btn danger full" id="logoutBtn">Quitter l’espace Admin</button><p class="notice">Les données sont enregistrées localement sur cet appareil et ce navigateur. Effacer les données du navigateur peut les supprimer. Pour partager les mises à jour avec tous les membres, il faudra publier le site et le connecter à une base de données.</p></div>
-</div></section>
-</main><footer>ISB Arts LAB · Prototype amélioré · Créativité en mouvement ✨</footer>
-<script>
-const defaultMonths=[
-["Septembre","Dessin","🎨"],["Octobre","Musique","🎼"],["Novembre","Poésie","✍️"],["Décembre","Sculpture","🗿"],["Janvier","Art de la table","🍽️"],["Février","Théâtre","🎭"],["Mars","Photographie","📸"],["Avril","À définir","✨"],["Mai","À définir","🌟"],["Juin","Bilan artistique","🎫"]
-];
-const KEY='isbArtsLabDataV2', PINKEY='isbArtsLabAdminPinV2', FEEDKEY='isbArtsLabFeedbackV2', PASSKEY='isbArtsLabPassportV2';
-let data={months:defaultMonths.map(([month,activity,icon])=>({month,activity,icon,date:'',time:'',location:'',description:''})),info:{location:'',hours:'',contact:'',announcement:''}};
-function loadData(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.months)){data.months=defaultMonths.map(([month,activity,icon],i)=>({...{month,activity,icon,date:'',time:'',location:'',description:''},...(d.months.find(x=>x.month===month)||{})}));data.info={...data.info,...(d.info||{})}}}catch(e){}}
-function saveData(){localStorage.setItem(KEY,JSON.stringify(data))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderMonths(){document.getElementById('months').innerHTML=data.months.map(m=>`<article class="month"><div class="icon">${esc(m.icon)}</div><div class="month-name">${esc(m.month)}</div><h4>${esc(m.activity||'À définir')}</h4><div class="placeholder">Date : ${esc(m.date||'à compléter')}<br>Horaire : ${esc(m.time||'à compléter')}<br>Lieu : ${esc(m.location||'à compléter')}${m.description?'<br>'+esc(m.description):''}</div><span class="tag">${m.date?'Programme mis à jour':'Programme à venir'}</span></article>`).join('')}
-function renderInfo(){document.getElementById('infoLocation').textContent=data.info.location||'À compléter par l’équipe du club.';document.getElementById('infoHours').textContent=data.info.hours||'À compléter par l’équipe du club.';document.getElementById('infoContact').textContent=data.info.contact||'À compléter par l’équipe du club.';document.getElementById('infoAnnouncement').textContent=data.info.announcement||'Aucune annonce pour le moment.'}
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab))}));
-function getFeedback(){try{return JSON.parse(localStorage.getItem(FEEDKEY)||'[]')}catch(e){return []}}
-function renderFeedback(){const list=document.getElementById('feedbackList'),items=getFeedback();if(!items.length){list.innerHTML='<div class="empty">Aucune contribution enregistrée pour le moment.</div>';return}list.innerHTML=items.slice().reverse().map(x=>`<article class="feedback-item"><strong>${esc(x.topic)}</strong><p>${esc(x.message).replace(/\n/g,'<br>')}</p><small>${esc(x.name||'Membre du club')} · ${esc(x.kind)} · ${esc(x.date)}</small></article>`).join('')}
-document.getElementById('feedbackForm').addEventListener('submit',e=>{e.preventDefault();const item={name:document.getElementById('name').value.trim(),kind:document.getElementById('kind').value,topic:document.getElementById('topic').value.trim(),message:document.getElementById('message').value.trim(),date:new Date().toLocaleDateString('fr-FR')};if(!item.topic||!item.message)return;const items=getFeedback();items.push(item);localStorage.setItem(FEEDKEY,JSON.stringify(items));e.target.reset();renderFeedback();alert('Merci ! Contribution enregistrée sur cet appareil.')});
-document.getElementById('clearFeedback').addEventListener('click',()=>{if(confirm('Effacer toutes les contributions de ce navigateur ?')){localStorage.removeItem(FEEDKEY);renderFeedback()}});
-const disciplines=['Dessin','Musique','Poésie','Sculpture','Art de la table','Théâtre','Photographie','Autre'];
-function loadPassport(){let saved=[];try{saved=JSON.parse(localStorage.getItem(PASSKEY)||'[]')}catch(e){}document.getElementById('disciplineList').innerHTML=disciplines.map(d=>`<label class="checkline"><input type="checkbox" value="${esc(d)}" ${saved.includes(d)?'checked':''}> ${esc(d)}</label>`).join('');updateCount()}
-function updateCount(){const n=document.querySelectorAll('#disciplineList input:checked').length;document.getElementById('exploredCount').textContent=n;document.getElementById('profileName').textContent=n>=5?'Curieux':n>=2?'Explorateur':'—'}
-document.getElementById('disciplineList').addEventListener('change',updateCount);
-document.getElementById('savePassport').addEventListener('click',()=>{const checked=[...document.querySelectorAll('#disciplineList input:checked')].map(x=>x.value);localStorage.setItem(PASSKEY,JSON.stringify(checked));document.getElementById('passportStatus').textContent='Passeport enregistré sur cet appareil.';updateCount()});
-function fillMonthEditor(){const sel=document.getElementById('editMonth');sel.innerHTML=data.months.map((m,i)=>`<option value="${i}">${esc(m.month)}</option>`).join('');sel.addEventListener('change',loadMonthFields);loadMonthFields()}
-function loadMonthFields(){const m=data.months[+document.getElementById('editMonth').value];if(!m)return;document.getElementById('editActivity').value=m.activity;document.getElementById('editDate').value=m.date;document.getElementById('editTime').value=m.time;document.getElementById('editLocation').value=m.location;document.getElementById('editDescription').value=m.description}
-document.getElementById('saveMonth').addEventListener('click',()=>{const m=data.months[+document.getElementById('editMonth').value];m.activity=document.getElementById('editActivity').value.trim()||'À définir';m.date=document.getElementById('editDate').value.trim();m.time=document.getElementById('editTime').value.trim();m.location=document.getElementById('editLocation').value.trim();m.description=document.getElementById('editDescription').value.trim();saveData();renderMonths();document.getElementById('monthStatus').textContent='تمّ حفظ برنامج الشهر بنجاح.'});
-function fillInfoEditor(){document.getElementById('adminLocation').value=data.info.location;document.getElementById('adminHours').value=data.info.hours;document.getElementById('adminContact').value=data.info.contact;document.getElementById('adminAnnouncement').value=data.info.announcement}
-document.getElementById('saveInfo').addEventListener('click',()=>{data.info={location:document.getElementById('adminLocation').value.trim(),hours:document.getElementById('adminHours').value.trim(),contact:document.getElementById('adminContact').value.trim(),announcement:document.getElementById('adminAnnouncement').value.trim()};saveData();renderInfo();document.getElementById('infoStatus').textContent='تمّ حفظ المعلومات بنجاح.'});
-function getPin(){return localStorage.getItem(PINKEY)||'25159486753'}
-document.getElementById('loginBtn').addEventListener('click',()=>{if(document.getElementById('adminPin').value===getPin()){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');fillMonthEditor();fillInfoEditor();document.getElementById('adminPin').value=''}else alert('Code incorrect. Réessayez.')});
-document.getElementById('adminPin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('loginBtn').click()});
-document.getElementById('logoutBtn').addEventListener('click',()=>{document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminLogin').classList.remove('hidden');document.getElementById('adminPin').value=''});
-document.getElementById('changePin').addEventListener('click',()=>{const p=document.getElementById('newPin').value.trim();if(p.length<4){document.getElementById('pinStatus').textContent='Le code doit contenir au moins 4 caractères.';return}localStorage.setItem(PINKEY,p);document.getElementById('newPin').value='';document.getElementById('pinStatus').textContent='Code changé sur ce navigateur.'});
-document.getElementById('exportData').addEventListener('click',()=>{const backup={data,feedback:getFeedback(),passport:(()=>{try{return JSON.parse(localStorage.getItem(PASSKEY)||'[]')}catch(e){return []}})()};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='isb-arts-lab-sauvegarde.json';a.click();URL.revokeObjectURL(url)});
-document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const b=JSON.parse(await f.text());if(!b.data||!Array.isArray(b.data.months))throw new Error();data=b.data;saveData();if(Array.isArray(b.feedback))localStorage.setItem(FEEDKEY,JSON.stringify(b.feedback));if(Array.isArray(b.passport))localStorage.setItem(PASSKEY,JSON.stringify(b.passport));renderMonths();renderInfo();fillMonthEditor();fillInfoEditor();renderFeedback();loadPassport();alert('Sauvegarde restaurée.')}catch(err){alert('Fichier de sauvegarde invalide.')}e.target.value=''});
-loadData();renderMonths();renderInfo();renderFeedback();loadPassport();fillMonthEditor();
-</script>
-</body></html>
+
+<!-- ===================== Contenu ===================== -->
+<main id="main">
+  <div class="wrap">
+
+    <!-- ---------- Programme ---------- -->
+    <section class="view is-active" id="view-programme" data-view="programme" role="tabpanel" aria-labelledby="tab-programme" tabindex="0">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">Programme artistique</h2>
+          <p class="section-head__sub">Le programme du club, mois par mois.</p>
+        </div>
+        <button class="btn btn--text" type="button" id="jumpToAdmin">Modifier</button>
+      </div>
+
+      <div class="month-grid" id="months"></div>
+
+      <div class="card card--info">
+        <h3 class="card__title">Comment ça marche&nbsp;?</h3>
+        <p class="card__sub">Ouvrez la section <strong>Admin</strong> pour modifier les activités, les dates, les horaires, les lieux et les descriptions. Les changements sont visibles immédiatement dans le programme.</p>
+      </div>
+    </section>
+
+    <!-- ---------- Avis & idées ---------- -->
+    <section class="view" id="view-idees" data-view="idees" role="tabpanel" aria-labelledby="tab-idees" tabindex="0">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">Votre voix compte</h2>
+          <p class="section-head__sub">Partagez votre avis ou proposez une activité.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title">Donner mon avis / proposer une idée</h3>
+        <p class="card__sub">Votre contribution aide le club à améliorer ses ateliers.</p>
+
+        <form id="feedbackForm" class="form">
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="fbName">Prénom <span class="optional">(facultatif)</span></label>
+              <input class="input" id="fbName" maxlength="50" autocomplete="given-name" placeholder="Votre prénom">
+            </div>
+            <div class="field">
+              <label for="fbKind">Type de contribution</label>
+              <div class="select">
+                <select id="fbKind">
+                  <option>Avis sur le club</option>
+                  <option>Nouvelle idée d’activité</option>
+                  <option>Suggestion d’amélioration</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fbTopic">Sujet</label>
+            <input class="input" id="fbTopic" maxlength="100" placeholder="Ex. Atelier photographie" required>
+          </div>
+
+          <div class="field">
+            <label for="fbMessage">Votre avis ou votre idée</label>
+            <textarea class="input" id="fbMessage" rows="4" maxlength="1200" placeholder="Écrivez votre proposition…" required></textarea>
+            <div class="field__footer">
+              <span class="hint">Restez précis et bienveillant.</span>
+              <span class="counter" id="fbCounter">0 / 1200</span>
+            </div>
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--filled" type="submit">Envoyer ma contribution</button>
+            <button class="btn btn--text" type="reset">Réinitialiser</button>
+          </div>
+        </form>
+
+        <p class="notice">Version locale&nbsp;: les messages restent dans le navigateur de cet appareil. Ils ne sont pas envoyés aux responsables du club.</p>
+      </div>
+
+      <div class="section-head section-head--tight">
+        <h3 class="section-head__title">Contributions enregistrées <span class="count-pill" id="fbCount">0</span></h3>
+        <button class="btn btn--text btn--danger" type="button" id="clearFeedback">Tout effacer</button>
+      </div>
+
+      <div class="feedback-list" id="feedbackList"></div>
+    </section>
+
+    <!-- ---------- Passeport ---------- -->
+    <section class="view" id="view-passeport" data-view="passeport" role="tabpanel" aria-labelledby="tab-passeport" tabindex="0">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">ISB Talent Passport</h2>
+          <p class="section-head__sub">Suivez les disciplines artistiques que vous découvrez.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title">Mon parcours artistique</h3>
+
+        <div class="stats">
+          <div class="stat"><b id="exploredCount">0</b><span>Disciplines explorées</span></div>
+          <div class="stat"><b id="workshopCount">0</b><span>Ateliers suivis*</span></div>
+          <div class="stat"><b id="profileName">—</b><span>Profil créatif*</span></div>
+        </div>
+        <p class="hint">*Les ateliers suivis et le profil créatif ne sont pas encore calculés automatiquement.</p>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset__legend">Disciplines découvertes</legend>
+          <div class="checkgrid" id="disciplineList"></div>
+        </fieldset>
+
+        <button class="btn btn--filled btn--block" id="savePassport" type="button">Enregistrer mon passeport</button>
+        <p class="notice" id="passportStatus" role="status">Pas encore enregistré.</p>
+      </div>
+    </section>
+
+    <!-- ---------- Infos ---------- -->
+    <section class="view" id="view-infos" data-view="infos" role="tabpanel" aria-labelledby="tab-infos" tabindex="0">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">Informations pratiques</h2>
+          <p class="section-head__sub">Informations officielles du club.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title">Lieu des ateliers</h3>
+        <p class="card__sub" id="infoLocation">À compléter par l’équipe du club.</p>
+      </div>
+      <div class="card">
+        <h3 class="card__title">Horaires</h3>
+        <p class="card__sub" id="infoHours">À compléter par l’équipe du club.</p>
+      </div>
+      <div class="card">
+        <h3 class="card__title">Contact du club</h3>
+        <p class="card__sub" id="infoContact">À compléter par l’équipe du club.</p>
+      </div>
+      <div class="card">
+        <h3 class="card__title">Annonces</h3>
+        <p class="card__sub" id="infoAnnouncement">Aucune annonce pour le moment.</p>
+      </div>
+    </section>
+
+    <!-- ---------- Admin ---------- -->
+    <section class="view" id="view-admin" data-view="admin" role="tabpanel" aria-labelledby="tab-admin" tabindex="0">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">Espace administrateur</h2>
+          <p class="section-head__sub">Modifiez le programme et les informations du club depuis ce navigateur.</p>
+        </div>
+      </div>
+
+      <!-- Connexion -->
+      <div class="card" id="adminLogin">
+        <h3 class="card__title">Connexion</h3>
+        <p class="card__sub">Le code admin protège l’interface de modification. Changez-le après la première connexion.</p>
+
+        <form id="loginForm" class="form" autocomplete="off">
+          <div class="field">
+            <label for="adminPin">Code admin</label>
+            <div class="field__row">
+              <input class="input" id="adminPin" type="password" inputmode="numeric" maxlength="20" placeholder="Entrez le code" required>
+              <button class="icon-btn icon-btn--outlined" type="button" id="togglePin" aria-label="Afficher le code" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#ic-eye"/></svg>
+              </button>
+            </div>
+            <p class="field__error" id="loginError" role="alert" hidden>Code incorrect. Réessayez.</p>
+          </div>
+          <button class="btn btn--filled btn--block" type="submit">Entrer</button>
+        </form>
+
+        <p class="notice">Ce code protège seulement l’interface dans ce fichier. Il ne s’agit pas d’une sécurité serveur professionnelle.</p>
+      </div>
+
+      <!-- Panneau -->
+      <div id="adminPanel" hidden>
+
+        <form class="card" id="monthForm">
+          <h3 class="card__title">Gestion du programme</h3>
+          <p class="card__sub">Choisissez un mois, modifiez ses informations puis enregistrez.</p>
+
+          <div class="field">
+            <label for="editMonth">Mois à modifier</label>
+            <div class="select"><select id="editMonth"></select></div>
+          </div>
+
+          <div class="field">
+            <label for="editActivity">Activité</label>
+            <input class="input" id="editActivity" maxlength="80" placeholder="Ex. Atelier photographie">
+          </div>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="editDate">Date</label>
+              <input class="input" id="editDate" placeholder="Ex. 14 mars 2027">
+            </div>
+            <div class="field">
+              <label for="editTime">Horaire</label>
+              <input class="input" id="editTime" placeholder="Ex. 14h00 – 16h00">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="editLocation">Lieu</label>
+            <input class="input" id="editLocation" maxlength="120" placeholder="Salle / bâtiment / campus">
+          </div>
+
+          <div class="field">
+            <label for="editDescription">Description / matériel à prévoir</label>
+            <textarea class="input" id="editDescription" rows="3" maxlength="500" placeholder="Détails de l’atelier…"></textarea>
+          </div>
+
+          <button class="btn btn--filled btn--block" type="submit">Enregistrer ce mois</button>
+          <p class="status" id="monthStatus" role="status"></p>
+        </form>
+
+        <form class="card" id="infoForm">
+          <h3 class="card__title">Informations du club</h3>
+
+          <div class="field">
+            <label for="adminLocation">Lieu général</label>
+            <input class="input" id="adminLocation" placeholder="Salle / bâtiment / campus">
+          </div>
+          <div class="field">
+            <label for="adminHours">Horaires habituels</label>
+            <input class="input" id="adminHours" placeholder="Jours et horaires">
+          </div>
+          <div class="field">
+            <label for="adminContact">Contact</label>
+            <input class="input" id="adminContact" placeholder="E-mail ou compte officiel">
+          </div>
+          <div class="field">
+            <label for="adminAnnouncement">Annonce</label>
+            <textarea class="input" id="adminAnnouncement" rows="3" placeholder="Annonce à afficher aux membres"></textarea>
+          </div>
+
+          <button class="btn btn--filled btn--block" type="submit">Enregistrer les informations</button>
+          <p class="status" id="infoStatus" role="status"></p>
+        </form>
+
+        <div class="card">
+          <h3 class="card__title">Sécurité et sauvegarde</h3>
+
+          <form id="pinForm" class="form">
+            <div class="field">
+              <label for="newPin">Nouveau code admin</label>
+              <input class="input" id="newPin" type="password" inputmode="numeric" maxlength="20" placeholder="4 caractères minimum">
+              <span class="hint">4 caractères minimum.</span>
+            </div>
+            <button class="btn btn--tonal btn--block" type="submit">Changer le code</button>
+            <p class="status" id="pinStatus" role="status"></p>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="stack">
+            <button class="btn btn--outlined btn--block" type="button" id="exportData">
+              <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>Télécharger une sauvegarde
+            </button>
+
+            <label class="btn btn--outlined btn--block" for="importFile">
+              <svg class="icon" aria-hidden="true"><use href="#ic-upload"/></svg>Restaurer une sauvegarde JSON
+            </label>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+
+            <button class="btn btn--text btn--danger btn--block" type="button" id="resetData">
+              <svg class="icon" aria-hidden="true"><use href="#ic-delete"/></svg>Réinitialiser le programme et les infos
+            </button>
+
+            <button class="btn btn--tonal btn--block" type="button" id="logoutBtn">
+              <svg class="icon" aria-hidden="true"><use href="#ic-lock"/></svg>Quitter l’espace admin
+            </button>
+          </div>
+
+          <p class="notice">Les données sont enregistrées localement sur cet appareil et ce navigateur. Effacer les données du navigateur peut les supprimer. Pour partager les mises à jour avec tous les membres, publiez le site et connectez-le à une base de données.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>ISB Arts LAB · Créativité en mouvement ✨</p>
+</footer>
+
+<!-- ===================== Snackbar & Dialog ===================== -->
+<div class="snackbar" id="snackbar" role="status" aria-live="polite">
+  <span class="snackbar__text"></span>
+</div>
+
+<dialog class="dialog" id="appDialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+  <form method="dialog" class="dialog__form">
+    <h2 class="dialog__title" id="dialogTitle">Confirmer</h2>
+    <p class="dialog__text" id="dialogText"></p>
+    <div class="dialog__actions">
+      <button class="btn btn--text" value="cancel" type="submit">Annuler</button>
+      <button class="btn btn--filled" value="confirm" type="submit" id="dialogConfirm">Confirmer</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/utils.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/theme.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
